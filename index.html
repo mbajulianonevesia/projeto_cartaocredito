@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard • Cartão de Crédito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" aria-label="Navegação">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true"></div>
+          <div class="brand__name">Donezo</div>
+        </div>
+
+        <div class="nav__section">
+          <div class="nav__title">Menu</div>
+          <nav class="nav">
+            <a class="nav__item nav__item--active" href="#" aria-current="page">
+              <span class="nav__icon" aria-hidden="true">▦</span>
+              <span>Dashboard</span>
+            </a>
+            <a class="nav__item" href="#">
+              <span class="nav__icon" aria-hidden="true">☑</span>
+              <span>Lançamentos</span>
+            </a>
+            <a class="nav__item" href="#">
+              <span class="nav__icon" aria-hidden="true">🗓</span>
+              <span>Calendário</span>
+            </a>
+            <a class="nav__item" href="#">
+              <span class="nav__icon" aria-hidden="true">▤</span>
+              <span>Análises</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="nav__section">
+          <div class="nav__title">Geral</div>
+          <nav class="nav">
+            <a class="nav__item" href="#">
+              <span class="nav__icon" aria-hidden="true">⚙</span>
+              <span>Configurações</span>
+            </a>
+            <a class="nav__item" href="#">
+              <span class="nav__icon" aria-hidden="true">?</span>
+              <span>Ajuda</span>
+            </a>
+            <a class="nav__item" href="#">
+              <span class="nav__icon" aria-hidden="true">⎋</span>
+              <span>Sair</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="sidebar__cta">
+          <div class="cta__title">Baixe nosso app</div>
+          <div class="cta__desc">Tenha seus gastos na palma da mão.</div>
+          <button class="btn btn--ghost btn--full" type="button">Download</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="search" role="search">
+            <span class="search__icon" aria-hidden="true">⌕</span>
+            <input
+              id="searchInput"
+              class="search__input"
+              type="search"
+              placeholder="Buscar transação..."
+              autocomplete="off"
+            />
+            <kbd class="search__kbd" aria-hidden="true">Ctrl K</kbd>
+          </div>
+
+          <div class="topbar__actions">
+            <button class="icon-btn" type="button" aria-label="Mensagens">
+              ✉
+            </button>
+            <button class="icon-btn" type="button" aria-label="Notificações">
+              🔔
+            </button>
+            <div class="profile" aria-label="Perfil">
+              <div class="profile__avatar" aria-hidden="true">JM</div>
+              <div class="profile__meta">
+                <div class="profile__name">Julia</div>
+                <div class="profile__email">julia@email.com</div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div>
+            <h1 class="title">Dashboard</h1>
+            <p class="subtitle">Visão geral de fatura, ticket, lançamentos e tendências.</p>
+          </div>
+          <div class="hero__buttons">
+            <button class="btn btn--primary" type="button">
+              <span aria-hidden="true">＋</span> Nova compra
+            </button>
+            <button class="btn btn--outline" type="button">Importar dados</button>
+          </div>
+        </section>
+
+        <section class="filters" aria-label="Filtros ativos">
+          <div class="filters__left">
+            <div class="filters__label">Filtros</div>
+            <div id="filterChips" class="chips" aria-live="polite"></div>
+          </div>
+          <div class="filters__right">
+            <button id="clearFiltersBtn" class="btn btn--ghost" type="button" disabled>
+              Limpar
+            </button>
+          </div>
+        </section>
+
+        <section class="grid grid--cards" aria-label="Indicadores">
+          <article class="card card--accent" data-animate="rise">
+            <div class="card__head">
+              <div>
+                <div class="card__kicker">Total da fatura</div>
+                <div id="totalInvoice" class="card__value">—</div>
+              </div>
+              <div class="pill">
+                <span class="pill__icon" aria-hidden="true">↗</span>
+                <span id="invoiceDelta">—</span>
+              </div>
+            </div>
+            <div class="card__foot">
+              <div class="muted">Período atual</div>
+            </div>
+          </article>
+
+          <article class="card" data-animate="rise" style="animation-delay: 60ms">
+            <div class="card__head">
+              <div>
+                <div class="card__kicker">Ticket médio</div>
+                <div id="avgTicket" class="card__value">—</div>
+              </div>
+              <div class="mini-icon" aria-hidden="true">◎</div>
+            </div>
+            <div class="card__foot">
+              <div class="muted">Média por transação</div>
+            </div>
+          </article>
+
+          <article class="card" data-animate="rise" style="animation-delay: 120ms">
+            <div class="card__head">
+              <div>
+                <div class="card__kicker">Quantidade de lançamentos</div>
+                <div id="txCount" class="card__value">—</div>
+              </div>
+              <div class="mini-icon" aria-hidden="true">≡</div>
+            </div>
+            <div class="card__foot">
+              <div class="muted">No período filtrado</div>
+            </div>
+          </article>
+        </section>
+
+        <section class="grid grid--charts">
+          <article class="panel" data-animate="fade">
+            <div class="panel__head">
+              <div>
+                <div class="panel__title">Gastos por categoria</div>
+                <div class="panel__sub">Clique nas barras para filtrar (estilo Power BI)</div>
+              </div>
+              <button id="resetCategoryBtn" class="btn btn--ghost btn--sm" type="button" disabled>
+                Reset categoria
+              </button>
+            </div>
+            <div class="panel__body">
+              <canvas id="barChart" height="220" aria-label="Gráfico de barras por categoria"></canvas>
+            </div>
+          </article>
+
+          <article class="panel" data-animate="fade" style="animation-delay: 120ms">
+            <div class="panel__head">
+              <div>
+                <div class="panel__title">Tendência diária</div>
+                <div class="panel__sub">Clique em um ponto para filtrar por data</div>
+              </div>
+              <button id="resetDateBtn" class="btn btn--ghost btn--sm" type="button" disabled>
+                Reset data
+              </button>
+            </div>
+            <div class="panel__body">
+              <canvas id="lineChart" height="220" aria-label="Gráfico de linha de gastos diários"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" data-animate="fade" style="animation-delay: 220ms">
+          <div class="panel__head">
+            <div>
+              <div class="panel__title">Transações</div>
+              <div class="panel__sub">Tabela interativa com ordenação e busca</div>
+            </div>
+            <div class="table-actions">
+              <button id="sortDateBtn" class="btn btn--outline btn--sm" type="button">
+                Ordenar por data
+              </button>
+              <button id="sortValueBtn" class="btn btn--outline btn--sm" type="button">
+                Ordenar por valor
+              </button>
+            </div>
+          </div>
+
+          <div class="panel__body panel__body--table">
+            <div class="table-wrap" role="region" aria-label="Tabela de transações" tabindex="0">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Valor</th>
+                    <th>Descrição</th>
+                    <th>Categoria</th>
+                  </tr>
+                </thead>
+                <tbody id="txTableBody"></tbody>
+              </table>
+            </div>
+            <div class="table-foot">
+              <div id="tableCount" class="muted">—</div>
+              <div class="legend">
+                <span class="dot dot--green"></span> Entradas/positivos
+                <span class="dot dot--gray"></span> Saídas/negativos
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
