@@ -137,7 +137,14 @@
             <button id="btnNovaCompra" class="btn btn--primary" type="button">
               <span aria-hidden="true">＋</span> Nova compra
             </button>
-            <button id="btnImportar" class="btn btn--outline" type="button">Importar dados</button>
+            <button
+              id="btnImportar"
+              class="btn btn--outline"
+              type="button"
+              title="Modelo padrão: data, valor, descricao, categoria (datas DD/MM/AAAA; valores com vírgula decimal)"
+            >
+              Importar dados
+            </button>
             <input id="importFileInput" type="file" accept=".csv,.json,text/csv,application/json" hidden />
           </div>
         </section>
@@ -486,7 +493,11 @@
             <li><strong>Filtrar como no Power BI:</strong> clique em uma <strong>barra</strong> (categoria) ou em um <strong>ponto</strong> da linha (data). Os demais gráficos e a tabela atualizam. Use <strong>Limpar</strong> ou os botões <em>Reset</em> para voltar.</li>
             <li><strong>Busca:</strong> use a barra de busca (atalho <kbd>Ctrl</kbd>+<kbd>K</kbd>) para filtrar por texto na descrição, categoria ou data.</li>
             <li><strong>Nova compra:</strong> em <em>Nova compra</em>, preencha data, valor, descrição e categoria. O valor é tratado como gasto no cartão.</li>
-            <li><strong>Importar:</strong> em <em>Importar dados</em>, escolha um arquivo <strong>.csv</strong> ou <strong>.json</strong> com colunas data, valor, descrição e categoria (veja o modelo no app).</li>
+            <li>
+              <strong>Importar:</strong> em <em>Importar dados</em>, escolha um <strong>.csv</strong> no modelo da fatura: cabeçalho
+              <code>data,valor,descricao,categoria</code>; datas em <strong>DD/MM/AAAA</strong>; valores com vírgula decimal (ex.:
+              <code>&quot;408,18&quot;</code>). Também aceita <strong>.json</strong> com a mesma estrutura por objeto.
+            </li>
             <li><strong>Menu:</strong> <em>Lançamentos</em> mostra só a tabela; <em>Calendário</em> mostra gastos por dia; <em>Análises</em> traz indicadores extras e gráficos.</li>
             <li><strong>Configurações:</strong> alterne modo claro/escuro e a moeda exibida (R$ ou US$).</li>
             <li><strong>Sair:</strong> encerra a sessão neste navegador e pede a senha novamente.</li>

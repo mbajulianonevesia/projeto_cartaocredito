@@ -1,0 +1,524 @@
+[
+  {
+    "date": "2025-10-01",
+    "value": -408.18,
+    "description": "NIKE STORE",
+    "category": "Vestuário"
+  },
+  {
+    "date": "2025-10-01",
+    "value": -160.78,
+    "description": "SEPHORA",
+    "category": "Beleza"
+  },
+  {
+    "date": "2025-10-01",
+    "value": -176.2,
+    "description": "HAVAIANAS",
+    "category": "Vestuário"
+  },
+  {
+    "date": "2025-10-02",
+    "value": -649.07,
+    "description": "BOOKING.COM",
+    "category": "Viagens"
+  },
+  {
+    "date": "2025-10-02",
+    "value": -197.87,
+    "description": "SUSHI KAI",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-03",
+    "value": -357.42,
+    "description": "OUTBACK",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-03",
+    "value": -477.77,
+    "description": "CARREFOUR",
+    "category": "Supermercado"
+  },
+  {
+    "date": "2025-10-03",
+    "value": -94.91,
+    "description": "RAPPI *PEDIDO",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-03",
+    "value": -237.12,
+    "description": "OUTBACK STEAKHOUSE",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-04",
+    "value": -667.91,
+    "description": "LEROY MERLIN",
+    "category": "Casa e Reforma"
+  },
+  {
+    "date": "2025-10-04",
+    "value": -261.46,
+    "description": "SERRALHERIA PROGRESSO",
+    "category": "Casa e Reforma"
+  },
+  {
+    "date": "2025-10-04",
+    "value": -170.27,
+    "description": "PICPAY *TRANSFERENCIA",
+    "category": "Transferências"
+  },
+  {
+    "date": "2025-10-04",
+    "value": -1112.96,
+    "description": "TOK STOK",
+    "category": "Móveis e Decoração"
+  },
+  {
+    "date": "2025-10-04",
+    "value": -35.78,
+    "description": "CLUB BENFEITORIA",
+    "category": "Assinaturas"
+  },
+  {
+    "date": "2025-10-05",
+    "value": -64.04,
+    "description": "APPLE.COM/BILL",
+    "category": "Assinaturas"
+  },
+  {
+    "date": "2025-10-05",
+    "value": -368.88,
+    "description": "OUTBACK",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-05",
+    "value": -298.14,
+    "description": "C&A MODAS",
+    "category": "Vestuário"
+  },
+  {
+    "date": "2025-10-05",
+    "value": -105.19,
+    "description": "PICPAY *TRANSFERENCIA",
+    "category": "Transferências"
+  },
+  {
+    "date": "2025-10-05",
+    "value": -448.14,
+    "description": "OBRAMAX",
+    "category": "Casa e Reforma"
+  },
+  {
+    "date": "2025-10-05",
+    "value": -36.88,
+    "description": "CLUB BENFEITORIA",
+    "category": "Assinaturas"
+  },
+  {
+    "date": "2025-10-05",
+    "value": -219.22,
+    "description": "NATURA",
+    "category": "Beleza"
+  },
+  {
+    "date": "2025-10-06",
+    "value": -47.65,
+    "description": "GIRAFFAS",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-07",
+    "value": -523.47,
+    "description": "ZARA BRASIL",
+    "category": "Vestuário"
+  },
+  {
+    "date": "2025-10-07",
+    "value": -701.55,
+    "description": "OTICA CAROL",
+    "category": "Saúde"
+  },
+  {
+    "date": "2025-10-07",
+    "value": -33.9,
+    "description": "DISNEY PLUS",
+    "category": "Assinaturas"
+  },
+  {
+    "date": "2025-10-07",
+    "value": -190.42,
+    "description": "SERRALHERIA PROGRESSO",
+    "category": "Casa e Reforma"
+  },
+  {
+    "date": "2025-10-08",
+    "value": -2370.15,
+    "description": "DECOLAR.COM",
+    "category": "Viagens"
+  },
+  {
+    "date": "2025-10-08",
+    "value": -111.38,
+    "description": "DROGARIA SAO PAULO",
+    "category": "Farmácia"
+  },
+  {
+    "date": "2025-10-08",
+    "value": -1587.85,
+    "description": "AIRBNB * RESERVA",
+    "category": "Viagens"
+  },
+  {
+    "date": "2025-10-08",
+    "value": -150.02,
+    "description": "SHOPEE *COMPRA",
+    "category": "Compras Online"
+  },
+  {
+    "date": "2025-10-08",
+    "value": -267.53,
+    "description": "BOTICARIO",
+    "category": "Beleza"
+  },
+  {
+    "date": "2025-10-08",
+    "value": -343.14,
+    "description": "ASSAI ATACADISTA",
+    "category": "Supermercado"
+  },
+  {
+    "date": "2025-10-08",
+    "value": -31.74,
+    "description": "IFOOD *RESTAURANTE",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-08",
+    "value": -410.7,
+    "description": "ENEL PAGAMENTO",
+    "category": "Contas e Utilidades"
+  },
+  {
+    "date": "2025-10-09",
+    "value": -43.66,
+    "description": "99 POP *VIAGEM",
+    "category": "Transporte"
+  },
+  {
+    "date": "2025-10-10",
+    "value": -320.7,
+    "description": "PICPAY *TRANSFERENCIA",
+    "category": "Transferências"
+  },
+  {
+    "date": "2025-10-10",
+    "value": -91.38,
+    "description": "ACOUGUE BOI BRANCO",
+    "category": "Supermercado"
+  },
+  {
+    "date": "2025-10-11",
+    "value": -17.32,
+    "description": "APPLE.COM/BILL",
+    "category": "Assinaturas"
+  },
+  {
+    "date": "2025-10-12",
+    "value": -46.09,
+    "description": "SUBWAY",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-13",
+    "value": -543.72,
+    "description": "NIKE STORE",
+    "category": "Vestuário"
+  },
+  {
+    "date": "2025-10-13",
+    "value": -189.93,
+    "description": "PETZ",
+    "category": "Pet"
+  },
+  {
+    "date": "2025-10-13",
+    "value": -19.9,
+    "description": "KINDLE UNLIMITED",
+    "category": "Assinaturas"
+  },
+  {
+    "date": "2025-10-14",
+    "value": -99.24,
+    "description": "POSTO IPIRANGA",
+    "category": "Combustível"
+  },
+  {
+    "date": "2025-10-14",
+    "value": -93.11,
+    "description": "LIVRARIA CULTURA",
+    "category": "Livros"
+  },
+  {
+    "date": "2025-10-14",
+    "value": -80.03,
+    "description": "DOMINOS PIZZA",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-14",
+    "value": -24.69,
+    "description": "STARBUCKS",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-15",
+    "value": -81.41,
+    "description": "SARAIVA MEGASTORE",
+    "category": "Livros"
+  },
+  {
+    "date": "2025-10-15",
+    "value": -93.91,
+    "description": "MADERO",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-16",
+    "value": -140.35,
+    "description": "HORTIFRUTI NATURAL",
+    "category": "Supermercado"
+  },
+  {
+    "date": "2025-10-17",
+    "value": -118.05,
+    "description": "VIVO *MENSALIDADE",
+    "category": "Contas e Utilidades"
+  },
+  {
+    "date": "2025-10-18",
+    "value": -145.85,
+    "description": "HAVAIANAS",
+    "category": "Vestuário"
+  },
+  {
+    "date": "2025-10-18",
+    "value": -46.78,
+    "description": "UBER *TRIP",
+    "category": "Transporte"
+  },
+  {
+    "date": "2025-10-18",
+    "value": -170.63,
+    "description": "MADERO",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-18",
+    "value": -65.2,
+    "description": "DROGASIL",
+    "category": "Farmácia"
+  },
+  {
+    "date": "2025-10-19",
+    "value": -475.62,
+    "description": "BOOKING.COM",
+    "category": "Viagens"
+  },
+  {
+    "date": "2025-10-19",
+    "value": -69.52,
+    "description": "SALON LINE",
+    "category": "Beleza"
+  },
+  {
+    "date": "2025-10-20",
+    "value": -153.96,
+    "description": "HAVAIANAS",
+    "category": "Vestuário"
+  },
+  {
+    "date": "2025-10-20",
+    "value": -1109.62,
+    "description": "AIRBNB * RESERVA",
+    "category": "Viagens"
+  },
+  {
+    "date": "2025-10-21",
+    "value": -24.9,
+    "description": "GOOGLE *YOUTUBE",
+    "category": "Assinaturas"
+  },
+  {
+    "date": "2025-10-21",
+    "value": -443.03,
+    "description": "OTICA CAROL",
+    "category": "Saúde"
+  },
+  {
+    "date": "2025-10-21",
+    "value": -109.06,
+    "description": "DROGASIL",
+    "category": "Farmácia"
+  },
+  {
+    "date": "2025-10-21",
+    "value": -40,
+    "description": "TIM *RECARGA",
+    "category": "Contas e Utilidades"
+  },
+  {
+    "date": "2025-10-21",
+    "value": -20.62,
+    "description": "PEDAGIO CCR",
+    "category": "Transporte"
+  },
+  {
+    "date": "2025-10-21",
+    "value": -295.35,
+    "description": "OBRAMAX",
+    "category": "Casa e Reforma"
+  },
+  {
+    "date": "2025-10-21",
+    "value": -115.43,
+    "description": "EXTRA SUPERMERCADO",
+    "category": "Supermercado"
+  },
+  {
+    "date": "2025-10-21",
+    "value": -33.9,
+    "description": "DISNEY PLUS",
+    "category": "Assinaturas"
+  },
+  {
+    "date": "2025-10-22",
+    "value": -59.43,
+    "description": "GIRAFFAS",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-22",
+    "value": -45.57,
+    "description": "RAPPI *PEDIDO",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-23",
+    "value": -150.24,
+    "description": "ASSAI ATACADISTA",
+    "category": "Supermercado"
+  },
+  {
+    "date": "2025-10-23",
+    "value": -19.07,
+    "description": "CABIFY",
+    "category": "Transporte"
+  },
+  {
+    "date": "2025-10-23",
+    "value": -55.66,
+    "description": "BURGER KING",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-24",
+    "value": -67.54,
+    "description": "TIM *RECARGA",
+    "category": "Contas e Utilidades"
+  },
+  {
+    "date": "2025-10-24",
+    "value": -380.15,
+    "description": "CARREFOUR",
+    "category": "Supermercado"
+  },
+  {
+    "date": "2025-10-25",
+    "value": -115.47,
+    "description": "EXTRA SUPERMERCADO",
+    "category": "Supermercado"
+  },
+  {
+    "date": "2025-10-25",
+    "value": -34.39,
+    "description": "CABIFY",
+    "category": "Transporte"
+  },
+  {
+    "date": "2025-10-25",
+    "value": -91.15,
+    "description": "PANVEL FARMACIAS",
+    "category": "Farmácia"
+  },
+  {
+    "date": "2025-10-25",
+    "value": -264.97,
+    "description": "SERRALHERIA PROGRESSO",
+    "category": "Casa e Reforma"
+  },
+  {
+    "date": "2025-10-26",
+    "value": -29.79,
+    "description": "APPLE.COM/BILL",
+    "category": "Assinaturas"
+  },
+  {
+    "date": "2025-10-27",
+    "value": -303.8,
+    "description": "TOK STOK",
+    "category": "Móveis e Decoração"
+  },
+  {
+    "date": "2025-10-27",
+    "value": -590.58,
+    "description": "GOL LINHAS AEREAS",
+    "category": "Viagens"
+  },
+  {
+    "date": "2025-10-28",
+    "value": -97.09,
+    "description": "IFOOD *RESTAURANTE",
+    "category": "Alimentação"
+  },
+  {
+    "date": "2025-10-28",
+    "value": -772.41,
+    "description": "TOK STOK",
+    "category": "Móveis e Decoração"
+  },
+  {
+    "date": "2025-10-28",
+    "value": -791.06,
+    "description": "ZARA BRASIL",
+    "category": "Vestuário"
+  },
+  {
+    "date": "2025-10-28",
+    "value": -527.93,
+    "description": "PONTOFRIO.COM",
+    "category": "Compras Online"
+  },
+  {
+    "date": "2025-10-29",
+    "value": -186.94,
+    "description": "OTICA CAROL",
+    "category": "Saúde"
+  },
+  {
+    "date": "2025-10-29",
+    "value": -356.49,
+    "description": "POSTO IPIRANGA",
+    "category": "Combustível"
+  },
+  {
+    "date": "2025-10-30",
+    "value": -55.49,
+    "description": "PETZ",
+    "category": "Pet"
+  }
+]

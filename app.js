@@ -2,34 +2,15 @@
 
 const LOGIN_PASSWORD = "12345";
 const AUTH_KEY = "donezo_auth_v1";
-const TX_KEY = "donezo_transactions_v1";
+const TX_KEY = "donezo_transactions_v2";
 const PREFS_KEY = "donezo_prefs_v1";
 
 /** Taxa fixa apenas para exibição: quantos BRL equivalem a 1 USD */
 const BRL_PER_USD = 5.5;
 
-const DEFAULT_TRANSACTIONS = [
-  { date: "2026-04-01", value: -89.9, description: "Supermercado Central", category: "Alimentação" },
-  { date: "2026-04-01", value: -24.5, description: "Café & Pão", category: "Alimentação" },
-  { date: "2026-04-02", value: -52.0, description: "Gasolina Posto Avenida", category: "Transporte" },
-  { date: "2026-04-02", value: -18.9, description: "Uber", category: "Transporte" },
-  { date: "2026-04-03", value: -129.9, description: "Farmácia Saúde+", category: "Saúde" },
-  { date: "2026-04-03", value: -39.9, description: "Streaming Mensal", category: "Assinaturas" },
-  { date: "2026-04-04", value: -219.0, description: "Loja Online", category: "Compras" },
-  { date: "2026-04-04", value: -34.0, description: "Restaurante", category: "Alimentação" },
-  { date: "2026-04-05", value: -15.0, description: "Estacionamento", category: "Transporte" },
-  { date: "2026-04-05", value: -79.9, description: "Academia", category: "Saúde" },
-  { date: "2026-04-06", value: -49.9, description: "Cinema", category: "Lazer" },
-  { date: "2026-04-06", value: -28.5, description: "Delivery", category: "Alimentação" },
-  { date: "2026-04-07", value: -199.9, description: "Roupas", category: "Compras" },
-  { date: "2026-04-08", value: -12.9, description: "App de Música", category: "Assinaturas" },
-  { date: "2026-04-08", value: -59.0, description: "Livraria", category: "Educação" },
-  { date: "2026-04-09", value: -149.9, description: "Eletrônicos", category: "Compras" },
-  { date: "2026-04-10", value: -22.0, description: "Ônibus / Bilhete", category: "Transporte" },
-  { date: "2026-04-10", value: -64.9, description: "Restaurante Japonês", category: "Alimentação" },
-  { date: "2026-04-11", value: -39.0, description: "Curso Online", category: "Educação" },
-  { date: "2026-04-12", value: -25.9, description: "Parque & Lanche", category: "Lazer" },
-];
+/** Dados iniciais = fatura_categorizada.csv (modelo padrão de importação) */
+const DEFAULT_TRANSACTIONS = JSON.parse(`[{"date":"2025-10-01","value":-408.18,"description":"NIKE STORE","category":"Vestuário"},{"date":"2025-10-01","value":-160.78,"description":"SEPHORA","category":"Beleza"},{"date":"2025-10-01","value":-176.2,"description":"HAVAIANAS","category":"Vestuário"},{"date":"2025-10-02","value":-649.07,"description":"BOOKING.COM","category":"Viagens"},{"date":"2025-10-02","value":-197.87,"description":"SUSHI KAI","category":"Alimentação"},{"date":"2025-10-03","value":-357.42,"description":"OUTBACK","category":"Alimentação"},{"date":"2025-10-03","value":-477.77,"description":"CARREFOUR","category":"Supermercado"},{"date":"2025-10-03","value":-94.91,"description":"RAPPI *PEDIDO","category":"Alimentação"},{"date":"2025-10-03","value":-237.12,"description":"OUTBACK STEAKHOUSE","category":"Alimentação"},{"date":"2025-10-04","value":-667.91,"description":"LEROY MERLIN","category":"Casa e Reforma"},{"date":"2025-10-04","value":-261.46,"description":"SERRALHERIA PROGRESSO","category":"Casa e Reforma"},{"date":"2025-10-04","value":-170.27,"description":"PICPAY *TRANSFERENCIA","category":"Transferências"},{"date":"2025-10-04","value":-1112.96,"description":"TOK STOK","category":"Móveis e Decoração"},{"date":"2025-10-04","value":-35.78,"description":"CLUB BENFEITORIA","category":"Assinaturas"},{"date":"2025-10-05","value":-64.04,"description":"APPLE.COM/BILL","category":"Assinaturas"},{"date":"2025-10-05","value":-368.88,"description":"OUTBACK","category":"Alimentação"},{"date":"2025-10-05","value":-298.14,"description":"C&A MODAS","category":"Vestuário"},{"date":"2025-10-05","value":-105.19,"description":"PICPAY *TRANSFERENCIA","category":"Transferências"},{"date":"2025-10-05","value":-448.14,"description":"OBRAMAX","category":"Casa e Reforma"},{"date":"2025-10-05","value":-36.88,"description":"CLUB BENFEITORIA","category":"Assinaturas"},{"date":"2025-10-05","value":-219.22,"description":"NATURA","category":"Beleza"},{"date":"2025-10-06","value":-47.65,"description":"GIRAFFAS","category":"Alimentação"},{"date":"2025-10-07","value":-523.47,"description":"ZARA BRASIL","category":"Vestuário"},{"date":"2025-10-07","value":-701.55,"description":"OTICA CAROL","category":"Saúde"},{"date":"2025-10-07","value":-33.9,"description":"DISNEY PLUS","category":"Assinaturas"},{"date":"2025-10-07","value":-190.42,"description":"SERRALHERIA PROGRESSO","category":"Casa e Reforma"},{"date":"2025-10-08","value":-2370.15,"description":"DECOLAR.COM","category":"Viagens"},{"date":"2025-10-08","value":-111.38,"description":"DROGARIA SAO PAULO","category":"Farmácia"},{"date":"2025-10-08","value":-1587.85,"description":"AIRBNB * RESERVA","category":"Viagens"},{"date":"2025-10-08","value":-150.02,"description":"SHOPEE *COMPRA","category":"Compras Online"},{"date":"2025-10-08","value":-267.53,"description":"BOTICARIO","category":"Beleza"},{"date":"2025-10-08","value":-343.14,"description":"ASSAI ATACADISTA","category":"Supermercado"},{"date":"2025-10-08","value":-31.74,"description":"IFOOD *RESTAURANTE","category":"Alimentação"},{"date":"2025-10-08","value":-410.7,"description":"ENEL PAGAMENTO","category":"Contas e Utilidades"},{"date":"2025-10-09","value":-43.66,"description":"99 POP *VIAGEM","category":"Transporte"},{"date":"2025-10-10","value":-320.7,"description":"PICPAY *TRANSFERENCIA","category":"Transferências"},{"date":"2025-10-10","value":-91.38,"description":"ACOUGUE BOI BRANCO","category":"Supermercado"},{"date":"2025-10-11","value":-17.32,"description":"APPLE.COM/BILL","category":"Assinaturas"},{"date":"2025-10-12","value":-46.09,"description":"SUBWAY","category":"Alimentação"},{"date":"2025-10-13","value":-543.72,"description":"NIKE STORE","category":"Vestuário"},{"date":"2025-10-13","value":-189.93,"description":"PETZ","category":"Pet"},{"date":"2025-10-13","value":-19.9,"description":"KINDLE UNLIMITED","category":"Assinaturas"},{"date":"2025-10-14","value":-99.24,"description":"POSTO IPIRANGA","category":"Combustível"},{"date":"2025-10-14","value":-93.11,"description":"LIVRARIA CULTURA","category":"Livros"},{"date":"2025-10-14","value":-80.03,"description":"DOMINOS PIZZA","category":"Alimentação"},{"date":"2025-10-14","value":-24.69,"description":"STARBUCKS","category":"Alimentação"},{"date":"2025-10-15","value":-81.41,"description":"SARAIVA MEGASTORE","category":"Livros"},{"date":"2025-10-15","value":-93.91,"description":"MADERO","category":"Alimentação"},{"date":"2025-10-16","value":-140.35,"description":"HORTIFRUTI NATURAL","category":"Supermercado"},{"date":"2025-10-17","value":-118.05,"description":"VIVO *MENSALIDADE","category":"Contas e Utilidades"},{"date":"2025-10-18","value":-145.85,"description":"HAVAIANAS","category":"Vestuário"},{"date":"2025-10-18","value":-46.78,"description":"UBER *TRIP","category":"Transporte"},{"date":"2025-10-18","value":-170.63,"description":"MADERO","category":"Alimentação"},{"date":"2025-10-18","value":-65.2,"description":"DROGASIL","category":"Farmácia"},{"date":"2025-10-19","value":-475.62,"description":"BOOKING.COM","category":"Viagens"},{"date":"2025-10-19","value":-69.52,"description":"SALON LINE","category":"Beleza"},{"date":"2025-10-20","value":-153.96,"description":"HAVAIANAS","category":"Vestuário"},{"date":"2025-10-20","value":-1109.62,"description":"AIRBNB * RESERVA","category":"Viagens"},{"date":"2025-10-21","value":-24.9,"description":"GOOGLE *YOUTUBE","category":"Assinaturas"},{"date":"2025-10-21","value":-443.03,"description":"OTICA CAROL","category":"Saúde"},{"date":"2025-10-21","value":-109.06,"description":"DROGASIL","category":"Farmácia"},{"date":"2025-10-21","value":-40,"description":"TIM *RECARGA","category":"Contas e Utilidades"},{"date":"2025-10-21","value":-20.62,"description":"PEDAGIO CCR","category":"Transporte"},{"date":"2025-10-21","value":-295.35,"description":"OBRAMAX","category":"Casa e Reforma"},{"date":"2025-10-21","value":-115.43,"description":"EXTRA SUPERMERCADO","category":"Supermercado"},{"date":"2025-10-21","value":-33.9,"description":"DISNEY PLUS","category":"Assinaturas"},{"date":"2025-10-22","value":-59.43,"description":"GIRAFFAS","category":"Alimentação"},{"date":"2025-10-22","value":-45.57,"description":"RAPPI *PEDIDO","category":"Alimentação"},{"date":"2025-10-23","value":-150.24,"description":"ASSAI ATACADISTA","category":"Supermercado"},{"date":"2025-10-23","value":-19.07,"description":"CABIFY","category":"Transporte"},{"date":"2025-10-23","value":-55.66,"description":"BURGER KING","category":"Alimentação"},{"date":"2025-10-24","value":-67.54,"description":"TIM *RECARGA","category":"Contas e Utilidades"},{"date":"2025-10-24","value":-380.15,"description":"CARREFOUR","category":"Supermercado"},{"date":"2025-10-25","value":-115.47,"description":"EXTRA SUPERMERCADO","category":"Supermercado"},{"date":"2025-10-25","value":-34.39,"description":"CABIFY","category":"Transporte"},{"date":"2025-10-25","value":-91.15,"description":"PANVEL FARMACIAS","category":"Farmácia"},{"date":"2025-10-25","value":-264.97,"description":"SERRALHERIA PROGRESSO","category":"Casa e Reforma"},{"date":"2025-10-26","value":-29.79,"description":"APPLE.COM/BILL","category":"Assinaturas"},{"date":"2025-10-27","value":-303.8,"description":"TOK STOK","category":"Móveis e Decoração"},{"date":"2025-10-27","value":-590.58,"description":"GOL LINHAS AEREAS","category":"Viagens"},{"date":"2025-10-28","value":-97.09,"description":"IFOOD *RESTAURANTE","category":"Alimentação"},{"date":"2025-10-28","value":-772.41,"description":"TOK STOK","category":"Móveis e Decoração"},{"date":"2025-10-28","value":-791.06,"description":"ZARA BRASIL","category":"Vestuário"},{"date":"2025-10-28","value":-527.93,"description":"PONTOFRIO.COM","category":"Compras Online"},{"date":"2025-10-29","value":-186.94,"description":"OTICA CAROL","category":"Saúde"},{"date":"2025-10-29","value":-356.49,"description":"POSTO IPIRANGA","category":"Combustível"},{"date":"2025-10-30","value":-55.49,"description":"PETZ","category":"Pet"}]`);
+
 
 let transactions = [];
 
@@ -44,7 +25,7 @@ const state = {
   search: "",
   sort: { key: "date", dir: "desc" },
   view: "dashboard",
-  calMonth: new Date(2026, 3, 1),
+  calMonth: new Date(2025, 9, 1),
   calSelected: null,
 };
 
@@ -95,9 +76,19 @@ function saveTransactions() {
   localStorage.setItem(TX_KEY, JSON.stringify(transactions));
 }
 
+function brDateToIso(s) {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(s ?? "").trim());
+  if (!m) return null;
+  return `${m[3]}-${m[2]}-${m[1]}`;
+}
+
 function normalizeTx(t) {
   if (!t || typeof t !== "object") return null;
-  const date = String(t.date ?? "").slice(0, 10);
+  let date = String(t.date ?? "").trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const iso = brDateToIso(t.date);
+    if (iso) date = iso;
+  }
   let value = Number(t.value);
   const description = String(t.description ?? "").trim();
   const category = String(t.category ?? "").trim();
@@ -788,13 +779,38 @@ function parseJsonImport(text) {
   return data;
 }
 
+function splitCsvLine(line) {
+  const result = [];
+  let current = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i += 1) {
+    const char = line[i];
+    if (char === '"') {
+      inQuotes = !inQuotes;
+    } else if (char === "," && !inQuotes) {
+      result.push(current);
+      current = "";
+    } else {
+      current += char;
+    }
+  }
+  result.push(current);
+  return result.map((s) => s.trim().replace(/^"|"$/g, ""));
+}
+
+function parseBrazilianNumber(cell) {
+  const t = String(cell ?? "").replace(/"/g, "").trim();
+  if (!t) return NaN;
+  return Number(t.replace(/\./g, "").replace(",", "."));
+}
+
 function parseCsvImport(text) {
   const lines = text.split(/\r?\n/).filter((l) => l.trim().length);
   if (!lines.length) return [];
   const sep = lines[0].includes(";") && !lines[0].includes(",") ? ";" : ",";
-  const header = lines[0]
-    .split(sep)
-    .map((s) => s.trim().replace(/^\ufeff/, "").toLowerCase());
+  const header = (sep === "," ? splitCsvLine(lines[0]) : lines[0].split(sep)).map((s) =>
+    s.trim().replace(/^\ufeff/, "").toLowerCase()
+  );
   const idx = (name, ...alts) => {
     const all = [name, ...alts];
     for (let i = 0; i < header.length; i += 1) {
@@ -809,16 +825,26 @@ function parseCsvImport(text) {
   const iDesc = idx("descricao", "description");
   const iCat = idx("categoria", "category");
   if (iDate < 0 || iVal < 0 || iDesc < 0 || iCat < 0) {
-    throw new Error('CSV precisa das colunas: data, valor, descricao, categoria (ou em inglês).');
+    throw new Error(
+      "CSV precisa das colunas: data, valor, descricao, categoria (modelo padrão: fatura_categorizada.csv)."
+    );
   }
 
   const out = [];
   for (let r = 1; r < lines.length; r += 1) {
-    const cols = lines[r].split(sep).map((c) => c.trim().replaceAll('"', ""));
-    const date = cols[iDate]?.slice(0, 10);
-    const value = Number(String(cols[iVal] ?? "").replace(",", "."));
-    const description = cols[iDesc] ?? "";
-    const category = cols[iCat] ?? "";
+    const cols =
+      sep === ";"
+        ? lines[r].split(sep).map((c) => c.trim().replace(/^"|"$/g, ""))
+        : splitCsvLine(lines[r]);
+    let dateRaw = cols[iDate] ?? "";
+    let date = brDateToIso(dateRaw);
+    if (!date && /^\d{4}-\d{2}-\d{2}/.test(dateRaw)) {
+      date = dateRaw.slice(0, 10);
+    }
+    const value = parseBrazilianNumber(cols[iVal] ?? "");
+    const description = String(cols[iDesc] ?? "").trim();
+    const category = String(cols[iCat] ?? "").trim();
+    if (!date || !Number.isFinite(value) || !description || !category) continue;
     out.push({ date, value, description, category });
   }
   return out;
