@@ -12,9 +12,38 @@
     />
     <link rel="stylesheet" href="./styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
   </head>
   <body>
-    <div class="app">
+    <div id="loginGate" class="login-gate" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="brand__mark" aria-hidden="true"></div>
+          <div>
+            <div id="loginTitle" class="login-title">Donezo</div>
+            <div class="login-sub">Digite a senha para continuar</div>
+          </div>
+        </div>
+        <form id="loginForm" class="login-form" autocomplete="on">
+          <label class="field">
+            <span class="field__label">Senha</span>
+            <input
+              id="loginPassword"
+              class="field__input"
+              type="password"
+              name="password"
+              placeholder="•••••"
+              required
+              minlength="1"
+            />
+          </label>
+          <p id="loginError" class="login-error" role="alert" hidden>Senha incorreta.</p>
+          <button class="btn btn--primary btn--full" type="submit">Entrar</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="app app--locked" id="appRoot" hidden>
       <aside class="sidebar" aria-label="Navegação">
         <div class="brand">
           <div class="brand__mark" aria-hidden="true"></div>
@@ -23,41 +52,41 @@
 
         <div class="nav__section">
           <div class="nav__title">Menu</div>
-          <nav class="nav">
-            <a class="nav__item nav__item--active" href="#" aria-current="page">
+          <nav class="nav" id="navMenu">
+            <button type="button" class="nav__item nav__item--active" data-view="dashboard" aria-current="page">
               <span class="nav__icon" aria-hidden="true">▦</span>
               <span>Dashboard</span>
-            </a>
-            <a class="nav__item" href="#">
+            </button>
+            <button type="button" class="nav__item" data-view="lancamentos">
               <span class="nav__icon" aria-hidden="true">☑</span>
               <span>Lançamentos</span>
-            </a>
-            <a class="nav__item" href="#">
+            </button>
+            <button type="button" class="nav__item" data-view="calendario">
               <span class="nav__icon" aria-hidden="true">🗓</span>
               <span>Calendário</span>
-            </a>
-            <a class="nav__item" href="#">
+            </button>
+            <button type="button" class="nav__item" data-view="analises">
               <span class="nav__icon" aria-hidden="true">▤</span>
               <span>Análises</span>
-            </a>
+            </button>
           </nav>
         </div>
 
         <div class="nav__section">
           <div class="nav__title">Geral</div>
-          <nav class="nav">
-            <a class="nav__item" href="#">
+          <nav class="nav" id="navGeneral">
+            <button type="button" class="nav__item" id="openSettingsBtn" data-action="settings">
               <span class="nav__icon" aria-hidden="true">⚙</span>
               <span>Configurações</span>
-            </a>
-            <a class="nav__item" href="#">
+            </button>
+            <button type="button" class="nav__item" id="openHelpBtn" data-action="help">
               <span class="nav__icon" aria-hidden="true">?</span>
               <span>Ajuda</span>
-            </a>
-            <a class="nav__item" href="#">
+            </button>
+            <button type="button" class="nav__item" id="logoutBtn" data-action="logout">
               <span class="nav__icon" aria-hidden="true">⎋</span>
               <span>Sair</span>
-            </a>
+            </button>
           </nav>
         </div>
 
@@ -99,20 +128,21 @@
           </div>
         </header>
 
-        <section class="hero">
+        <section class="hero" id="heroBlock">
           <div>
-            <h1 class="title">Dashboard</h1>
-            <p class="subtitle">Visão geral de fatura, ticket, lançamentos e tendências.</p>
+            <h1 class="title" id="pageTitle">Dashboard</h1>
+            <p class="subtitle" id="pageSubtitle">Visão geral de fatura, ticket, lançamentos e tendências.</p>
           </div>
           <div class="hero__buttons">
-            <button class="btn btn--primary" type="button">
+            <button id="btnNovaCompra" class="btn btn--primary" type="button">
               <span aria-hidden="true">＋</span> Nova compra
             </button>
-            <button class="btn btn--outline" type="button">Importar dados</button>
+            <button id="btnImportar" class="btn btn--outline" type="button">Importar dados</button>
+            <input id="importFileInput" type="file" accept=".csv,.json,text/csv,application/json" hidden />
           </div>
         </section>
 
-        <section class="filters" aria-label="Filtros ativos">
+        <section class="filters" aria-label="Filtros ativos" id="filtersSection">
           <div class="filters__left">
             <div class="filters__label">Filtros</div>
             <div id="filterChips" class="chips" aria-live="polite"></div>
@@ -124,6 +154,7 @@
           </div>
         </section>
 
+        <section class="view-panel" id="view-dashboard" data-view-panel="dashboard">
         <section class="grid grid--cards" aria-label="Indicadores">
           <article class="card card--accent" data-animate="rise">
             <div class="card__head">
@@ -239,7 +270,229 @@
             </div>
           </div>
         </section>
+        </section>
+
+        <section class="view-panel view-panel--hidden" id="view-lancamentos" data-view-panel="lancamentos" hidden>
+          <section class="panel" data-animate="fade">
+            <div class="panel__head">
+              <div>
+                <div class="panel__title">Todas as transações</div>
+                <div class="panel__sub">Lista completa com busca e ordenação</div>
+              </div>
+              <div class="table-actions">
+                <button id="sortDateBtnB" class="btn btn--outline btn--sm" type="button">Ordenar por data</button>
+                <button id="sortValueBtnB" class="btn btn--outline btn--sm" type="button">Ordenar por valor</button>
+              </div>
+            </div>
+            <div class="panel__body panel__body--table">
+              <div class="table-wrap" role="region" aria-label="Tabela de lançamentos" tabindex="0">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th>Valor</th>
+                      <th>Descrição</th>
+                      <th>Categoria</th>
+                    </tr>
+                  </thead>
+                  <tbody id="txTableBodyLanc"></tbody>
+                </table>
+              </div>
+              <div class="table-foot">
+                <div id="tableCountLanc" class="muted">—</div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view-panel view-panel--hidden" id="view-calendario" data-view-panel="calendario" hidden>
+          <div class="calendar-toolbar">
+            <button type="button" class="btn btn--outline btn--sm" id="calPrev" aria-label="Mês anterior">←</button>
+            <h2 class="calendar-title" id="calMonthLabel">—</h2>
+            <button type="button" class="btn btn--outline btn--sm" id="calNext" aria-label="Próximo mês">→</button>
+          </div>
+          <div class="calendar-grid" id="calGrid" aria-label="Calendário de gastos"></div>
+          <p class="calendar-hint muted" id="calHint">Selecione um dia para ver o total e os lançamentos.</p>
+          <section class="panel" style="margin-top: 14px">
+            <div class="panel__head">
+              <div>
+                <div class="panel__title" id="calDayTitle">Dia selecionado</div>
+                <div class="panel__sub" id="calDaySub">—</div>
+              </div>
+            </div>
+            <div class="panel__body panel__body--table">
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th>Valor</th>
+                      <th>Descrição</th>
+                      <th>Categoria</th>
+                    </tr>
+                  </thead>
+                  <tbody id="calDayTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view-panel view-panel--hidden" id="view-analises" data-view-panel="analises" hidden>
+          <section class="grid grid--cards" aria-label="Indicadores analíticos">
+            <article class="card card--accent">
+              <div class="card__head">
+                <div>
+                  <div class="card__kicker">Maior categoria (mês)</div>
+                  <div id="anaTopCat" class="card__value card__value--sm">—</div>
+                </div>
+                <div class="mini-icon" aria-hidden="true">▤</div>
+              </div>
+              <div class="card__foot"><div class="muted">Com base nos lançamentos carregados</div></div>
+            </article>
+            <article class="card">
+              <div class="card__head">
+                <div>
+                  <div class="card__kicker">Média diária (período)</div>
+                  <div id="anaAvgDaily" class="card__value card__value--sm">—</div>
+                </div>
+                <div class="mini-icon" aria-hidden="true">◎</div>
+              </div>
+              <div class="card__foot"><div class="muted">Gasto médio por dia com movimento</div></div>
+            </article>
+            <article class="card">
+              <div class="card__head">
+                <div>
+                  <div class="card__kicker">Dias com lançamento</div>
+                  <div id="anaDaysCount" class="card__value card__value--sm">—</div>
+                </div>
+                <div class="mini-icon" aria-hidden="true">≡</div>
+              </div>
+              <div class="card__foot"><div class="muted">Datas distintas no conjunto</div></div>
+            </article>
+          </section>
+          <section class="grid grid--charts" style="margin-top: 16px">
+            <article class="panel">
+              <div class="panel__head">
+                <div>
+                  <div class="panel__title">Distribuição por categoria</div>
+                  <div class="panel__sub">Mesmo gráfico do dashboard, com rótulos</div>
+                </div>
+              </div>
+              <div class="panel__body"><canvas id="barChartAna" height="220"></canvas></div>
+            </article>
+            <article class="panel">
+              <div class="panel__head">
+                <div>
+                  <div class="panel__title">Tendência diária</div>
+                  <div class="panel__sub">Evolução dos gastos por dia</div>
+                </div>
+              </div>
+              <div class="panel__body"><canvas id="lineChartAna" height="220"></canvas></div>
+            </article>
+          </section>
+        </section>
       </main>
+    </div>
+
+    <div id="modalNovaCompra" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalNovaTitle" hidden>
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__card">
+        <div class="modal__head">
+          <h2 id="modalNovaTitle" class="modal__title">Nova compra</h2>
+          <button type="button" class="modal__close" data-close-modal aria-label="Fechar">×</button>
+        </div>
+        <form id="formNovaCompra" class="modal__body">
+          <label class="field">
+            <span class="field__label">Data</span>
+            <input class="field__input" name="date" type="date" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Valor (gasto)</span>
+            <input class="field__input" name="amount" type="number" step="0.01" min="0.01" placeholder="0,00" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Descrição</span>
+            <input class="field__input" name="description" type="text" maxlength="120" required placeholder="Ex.: Mercado" />
+          </label>
+          <label class="field">
+            <span class="field__label">Categoria</span>
+            <select class="field__input" name="category" id="novaCategoria" required>
+              <option value="">Selecione…</option>
+              <option>Alimentação</option>
+              <option>Transporte</option>
+              <option>Saúde</option>
+              <option>Assinaturas</option>
+              <option>Compras</option>
+              <option>Lazer</option>
+              <option>Educação</option>
+              <option>Outros</option>
+            </select>
+          </label>
+          <div class="modal__actions">
+            <button type="button" class="btn btn--ghost" data-close-modal>Cancelar</button>
+            <button type="submit" class="btn btn--primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="modalSettings" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalSetTitle" hidden>
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__card">
+        <div class="modal__head">
+          <h2 id="modalSetTitle" class="modal__title">Configurações</h2>
+          <button type="button" class="modal__close" data-close-modal aria-label="Fechar">×</button>
+        </div>
+        <div class="modal__body">
+          <fieldset class="fieldset">
+            <legend class="fieldset__legend">Aparência</legend>
+            <label class="radio-row">
+              <input type="radio" name="theme" value="light" id="themeLight" />
+              <span>Modo claro</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="theme" value="dark" id="themeDark" />
+              <span>Modo escuro</span>
+            </label>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="fieldset__legend">Moeda na tela</legend>
+            <label class="radio-row">
+              <input type="radio" name="currency" value="BRL" id="curBrl" />
+              <span>Real (R$)</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="currency" value="USD" id="curUsd" />
+              <span>Dólar (US$) — conversão estimada</span>
+            </label>
+            <p class="muted small-print">Valores internos ficam em BRL; o dólar usa taxa fixa salva no app (apenas exibição).</p>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+
+    <div id="modalHelp" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHelpTitle" hidden>
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__card modal__card--wide">
+        <div class="modal__head">
+          <h2 id="modalHelpTitle" class="modal__title">Como usar (passo a passo)</h2>
+          <button type="button" class="modal__close" data-close-modal aria-label="Fechar">×</button>
+        </div>
+        <div class="modal__body help-steps">
+          <ol class="steps">
+            <li><strong>Entrar:</strong> na primeira tela, digite a senha fornecida e clique em <em>Entrar</em>.</li>
+            <li><strong>Dashboard:</strong> veja o total da fatura, ticket médio e quantidade de lançamentos nos cards no topo.</li>
+            <li><strong>Filtrar como no Power BI:</strong> clique em uma <strong>barra</strong> (categoria) ou em um <strong>ponto</strong> da linha (data). Os demais gráficos e a tabela atualizam. Use <strong>Limpar</strong> ou os botões <em>Reset</em> para voltar.</li>
+            <li><strong>Busca:</strong> use a barra de busca (atalho <kbd>Ctrl</kbd>+<kbd>K</kbd>) para filtrar por texto na descrição, categoria ou data.</li>
+            <li><strong>Nova compra:</strong> em <em>Nova compra</em>, preencha data, valor, descrição e categoria. O valor é tratado como gasto no cartão.</li>
+            <li><strong>Importar:</strong> em <em>Importar dados</em>, escolha um arquivo <strong>.csv</strong> ou <strong>.json</strong> com colunas data, valor, descrição e categoria (veja o modelo no app).</li>
+            <li><strong>Menu:</strong> <em>Lançamentos</em> mostra só a tabela; <em>Calendário</em> mostra gastos por dia; <em>Análises</em> traz indicadores extras e gráficos.</li>
+            <li><strong>Configurações:</strong> alterne modo claro/escuro e a moeda exibida (R$ ou US$).</li>
+            <li><strong>Sair:</strong> encerra a sessão neste navegador e pede a senha novamente.</li>
+          </ol>
+        </div>
+      </div>
     </div>
 
     <script src="./app.js"></script>
